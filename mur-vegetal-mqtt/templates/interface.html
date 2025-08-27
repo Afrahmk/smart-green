@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>🌱 Mur Végétal Intelligent</title>
+<style>
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: linear-gradient(to right, rgba(234, 251, 231, 0.9), rgba(200, 230, 201, 0.9)), url('Green-Technology.jpg') no-repeat center center fixed; 
+    background-size: cover;
+    padding: 30px; 
+    color: #1b5e20; /* Texte plus foncé pour meilleur contraste */
+    transition: background 0.4s, color 0.4s; 
+    line-height: 1.6; /* Améliore l'espacement des lignes */
+}
+.login-box, .app-interface, .password-reset, .device-profiles, .about-page { 
+    display: none; 
+    margin: auto; 
+    max-width: 1000px; 
+}
+.login-box.active, .app-interface.active, .password-reset.active, .device-profiles.active, .about-page.active { 
+    display: block; 
+}
+input { 
+    padding: 12px; 
+    width: 80%; 
+    margin: 10px 0; 
+    border: 1px solid #78909c; 
+    border-radius: 8px; 
+    font-size: 16px; 
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #263238;
+}
+input::placeholder {
+    color: #546e7a;
+}
+button { 
+    background-color: #388e3c; 
+    color: white; 
+    font-size: 16px; 
+    font-weight: 600;
+    padding: 12px 24px; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    transition: background-color 0.3s, transform 0.2s; 
+    min-width: 130px; 
+    margin: 5px;
+}
+button:hover { 
+    background-color: #2e7d32; 
+    transform: scale(1.05); 
+}
+button:disabled { 
+    background-color: #cccccc; 
+    cursor: not-allowed; 
+    transform: none; 
+}
+button.arrosage-actif {
+    background-color: #1976d2;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+h1, h2, h3 { 
+    text-align: center; 
+    color: #1b5e20;
+    font-weight: 700;
+}
+p { 
+    margin-top: 10px; 
+    font-size: 1rem; 
+    text-align: center; 
+    color: #2e7d32;
+}
+a { 
+    color: #1b5e20; 
+    text-decoration: none; 
+    font-weight: 600;
+}
+a:hover { 
+    text-decoration: underline; 
+}
+.dark-mode { 
+    background: linear-gradient(to right, rgba(38, 50, 56, 0.9), rgba(55, 71, 79, 0.9)), url('Green-Technology.jpg') no-repeat center center fixed; 
+    color: #e0e0e0; 
+}
+.dark-mode h1, .dark-mode h2, .dark-mode h3 {
+    color: #a5d6a7;
+}
+.dark-mode p {
+    color: #e0e0e0;
+}
+.dark-mode button { 
+    background-color: #607d8b; 
+}
+.dark-mode button:hover { 
+    background-color: #455a64; 
+}
+.dark-mode button:disabled { 
+    background-color: #78909c; 
+}
+.dark-mode button.arrosage-actif {
+    background-color: #1565c0;
+}
+.dark-mode a { 
+    color: #a5d6a7; 
+}
+.dark-mode .data { 
+    background-color: #37474f; 
+    color: #e0e0e0; 
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1); 
+}
+.dark-mode .section { 
+    background: #455a64; 
+    border-color: #546e7a; 
+    color: #e0e0e0; 
+}
+.dark-mode .device-item { 
+    background-color: #455a64; 
+    color: #e0e0e0; 
+}
+.dark-mode .about-feature { 
+    background-color: #455a64; 
+    color: #e0e0e0; 
+}
+.dark-mode .about-feature-title { 
+    color: #a5d6a7; 
+}
+.flex-container { 
+    display: flex; 
+    flex-direction: row; 
+    align-items: flex-start; 
+    justify-content: center; 
+    gap: 40px; 
+    flex-wrap: wrap; 
+}
+.image-container { 
+    flex: 1; 
+    min-width: 280px; 
+    display: flex; 
+    justify-content: flex-start; 
+}
+.image-container img { 
+    max-width: 100%; 
+    border-radius: 15px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2); 
+}
+.content-container { 
+    flex: 2; 
+    min-width: 300px; 
+}
+.data { 
+    background-color: white; 
+    border-radius: 15px; 
+    padding: 15px 25px; 
+    margin: 15px auto; 
+    font-size: 1.4rem; 
+    width: 300px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 10px; 
+    color: #1b5e20;
+    font-weight: 500;
+}
+.icon { 
+    width: 30px; 
+    height: 30px; 
+}
+.button-container { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 10px; 
+    margin-top: 20px; 
+}
+.section { 
+    margin-top: 15px; 
+    padding: 15px; 
+    border: 1px solid #ddd; 
+    border-radius: 10px; 
+    background: #f5f5f5; 
+    color: #333;
+}
+.password-reset { 
+    text-align: center; 
+}
+.password-reset input { 
+    margin: 10px auto; 
+}
+.device-profiles { 
+    text-align: center; 
+}
+.device-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    margin-top: 20px; 
+}
+.device-item { 
+    background-color: white; 
+    border-radius: 10px; 
+    padding: 15px; 
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    color: #333;
+}
+.device-status { 
+    padding: 5px 10px; 
+    border-radius: 20px; 
+    font-weight: bold; 
+}
+.status-functional { 
+    background-color: #4caf50; 
+    color: white; 
+}
+.status-failure { 
+    background-color: #f44336; 
+    color: white; 
+}
+.status-waiting { 
+    background-color: #ff9800; 
+    color: white; 
+}
+.about-page { 
+    text-align: center; 
+}
+.about-header { 
+    font-size: 2.5rem; 
+    font-weight: bold; 
+    margin-bottom: 30px; 
+    color: #1b5e20; 
+}
+.dark-mode .about-header { 
+    color: #a5d6a7; 
+}
+.about-subtitle { 
+    font-size: 1.5rem; 
+    margin-bottom: 40px; 
+    font-style: italic; 
+    color: #2e7d32;
+}
+.about-features { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 25px; 
+    margin: 30px 0; 
+}
+.about-feature { 
+    background-color: white; 
+    border-radius: 15px; 
+    padding: 20px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+}
+.about-feature-title { 
+    font-size: 1.5rem; 
+    font-weight: bold; 
+    margin-bottom: 10px; 
+    color: #1b5e20; 
+}
+.interface-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1b5e20;
+}
+.dark-mode .interface-title {
+    color: #a5d6a7;
+}
+
+/* Styles pour la récupération sécurisée */
+.reset-step {
+    display: none;
+}
+.reset-step.active {
+    display: block;
+}
+.verification-code {
+    letter-spacing: 8px;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    width: 180px;
+    margin: 15px auto;
+}
+.countdown {
+    font-size: 14px;
+    color: #666;
+    margin: 10px 0;
+    font-weight: 500;
+}
+.dark-mode .countdown {
+    color: #ccc;
+}
+.error-message {
+    color: #d32f2f;
+    font-weight: 500;
+    margin: 10px 0;
+}
+.success-message {
+    color: #388e3c;
+    font-weight: 500;
+    margin: 10px 0;
+}
+@media (max-width: 768px) { 
+    .flex-container { 
+        flex-direction: column; 
+        align-items: center; 
+    } 
+    .content-container { 
+        text-align: center; 
+    } 
+}
+</style>
+</head>
+<body>
+<!-- Page de connexion -->
+<div class="login-box active" id="loginBox">
+  <div class="interface-title">Smart Green</div>
+  <input type="text" id="login" placeholder="Nom d'utilisateur" /><br>
+  <input type="password" id="motdepasse" placeholder="Mot de passe" /><br>
+  <button onclick="verifierConnexion()">Se connecter</button>
+  <p id="erreur" class="error-message"></p>
+  <p><a href="#" onclick="afficherResetMotDePasse()">Mot de passe oublié ?</a></p>
+  <p><a href="#" onclick="afficherAboutPage()">À propos</a></p>
+  <p><a href="#" onclick="afficherContact()">Contact</a></p>
+</div>
+
+<!-- Interface de réinitialisation de mot de passe SÉCURISÉE -->
+<div class="password-reset" id="passwordReset">
+  <!-- Étape 1: Saisie de l'email/téléphone -->
+  <div class="reset-step active" id="step1">
+    <h2>🔒 Réinitialisation sécurisée du mot de passe</h2>
+    <p>Veuillez saisir votre email ou numéro de téléphone pour recevoir un code de vérification</p>
+    <input type="text" id="recoveryContact" placeholder="Email ou numéro de téléphone" /><br>
+    <button onclick="envoyerCodeVerification()">Envoyer le code</button>
+    <button onclick="retourConnexion()">Annuler</button>
+    <p id="messageEtape1" class="error-message"></p>
+  </div>
+  
+  <!-- Étape 2: Saisie du code de vérification -->
+  <div class="reset-step" id="step2">
+    <h2>🔒 Code de vérification</h2>
+    <p>Un code de vérification a été envoyé à <span id="contactCible"></span></p>
+    <input type="text" id="codeVerification" class="verification-code" placeholder="XXXXXX" maxlength="6" /><br>
+    <div class="countdown" id="countdown">Le code expirera dans: <span id="timer">05:00</span></div>
+    <button onclick="verifierCode()">Vérifier le code</button>
+    <button onclick="reenvoyerCode()">Renvoyer le code</button>
+    <p id="messageEtape2" class="error-message"></p>
+  </div>
+  
+  <!-- Étape 3: Nouveau mot de passe -->
+  <div class="reset-step" id="step3">
+    <h2>🔒 Nouveau mot de passe</h2>
+    <input type="password" id="nouveauMotDePasse" placeholder="Nouveau mot de passe" /><br>
+    <input type="password" id="confirmerMotDePasse" placeholder="Confirmer le nouveau mot de passe" /><br>
+    <button onclick="reinitialiserMotDePasse()">Réinitialiser</button>
+    <button onclick="retourEtape2()">Retour</button>
+    <p id="messageEtape3" class="error-message"></p>
+  </div>
+</div>
+
+<!-- Interface principale / Dashboard -->
+<div class="app-interface" id="appInterface">
+  <div class="flex-container">
+    <div class="image-container">
+      <img src="plant.png" alt="Mur végétal" />
+    </div>
+    <div class="content-container">
+      <h1>🌿 Mur Végétal Intelligent</h1>
+      <div class="data" id="etatSysteme"><img class="icon" src="https://img.icons8.com/ios-filled/50/000000/gear.png" /><span>État du système : Initialisation...</span></div>
+      <div class="data" id="humidite"><img class="icon" src="https://img.icons8.com/ios-filled/50/000000/water.png" /><span>Humidité : ...</span></div>
+      <div class="data" id="humiditeSol"><img class="icon" src="https://img.icons8.com/ios-filled/50/000000/plant-under-rain.png" /><span>Humidité du sol : ...</span></div>
+      <div class="data" id="luminosite"><img class="icon" src="https://img.icons8.com/ios-filled/50/000000/sun--v1.png" /><span>Luminosité : ...</span></div>
+      <div class="data" id="air"><img class="icon" src="https://img.icons8.com/ios-filled/50/000000/air.png" /><span>Qualité de l'air : ...</span></div>
+      <div class="data" id="temperature"><img class="icon" src="https://img.icons8.com/ios-filled/50/000000/temperature.png" /><span>Température : ...</span></div>
+      <div class="button-container">
+        <button onclick="chargerDonnees()">🔄 Rafraîchir</button>
+        <button id="boutonArrosage" onclick="activerArrosage()">💦 Arroser</button>
+        <button onclick="afficherDeviceProfiles()">📊 Device Profiles</button>
+        <button onclick="toggleMode()">🌙 Mode sombre</button>
+        <button onclick="seDeconnecter()">🚪 Déconnexion</button>
+      </div>
+      <p id="derniereMaj">Dernière mise à jour : ...</p>
+    </div>
+  </div>
+</div>
+
+<!-- Interface Device Profiles -->
+<div class="device-profiles" id="deviceProfiles">
+  <h1>📊 Device Profiles</h1>
+  <div class="device-list" id="deviceList">
+    <!-- Les capteurs seront affichés ici dynamiquement -->
+  </div>
+  <div class="button-container" style="margin-top: 30px;">
+    <button onclick="retourDashboard()">⬅ Retour au Dashboard</button>
+    <button onclick="chargerEtatCapteurs()">🔄 Actualiser</button>
+  </div>
+</div>
+
+<!-- Page À propos -->
+<div class="about-page" id="aboutPage">
+  <div class="about-header">Smart For Green</div>
+  <div class="about-subtitle">Nous Ecoutons La Nature...</div>
+  
+  <div class="about-features">
+    <div class="about-feature">
+      <div class="about-feature-title">Monitoring des plantes</div>
+      <p>Surveillance en temps réel de la santé de vos plantes avec nos capteurs intelligents.</p>
+    </div>
+    
+    <div class="about-feature">
+      <div class="about-feature-title">Protection des espèces</div>
+      <p>Contribuez à la préservation de la biodiversité avec notre système écologique.</p>
+    </div>
+    
+    <div class="about-feature">
+      <div class="about-feature-title">Surveillance des conditions</div>
+      <p>Contrôle précis de l'humidité, de la température et de la luminosité pour un environnement optimal.</p>
+    </div>
+  </div>
+  
+  <div class="button-container">
+    <button onclick="retourConnexionFromAbout()">⬅ Retour à la connexion</button>
+  </div>
+</div>
+
+<script>
+// Base d'utilisateurs
+let utilisateurs = [{ login: "admin", motdepasse: "1234", email: "admin@example.com", phone: "+33612345678" }];
+let lastSensorData = {};
+let arrosageEnCours = false;
+
+// Variables pour la récupération de mot de passe
+let codeVerification = "";
+let codeExpiration = null;
+let countdownInterval = null;
+let contactRecuperation = "";
+
+// Vérification de la connexion
+function verifierConnexion() {
+  const login = document.getElementById("login").value;
+  const motdepasse = document.getElementById("motdepasse").value;
+  const erreur = document.getElementById("erreur");
+  const user = utilisateurs.find(u => u.login === login && u.motdepasse === motdepasse);
+  
+  if (user) {
+    document.getElementById("loginBox").classList.remove("active");
+    document.getElementById("appInterface").classList.add("active");
+    chargerDonneesDepuisLocalStorage();
+    chargerDonnees();
+    erreur.textContent = "";
+  } else {
+    erreur.textContent = "❌ Identifiants incorrects !";
+  }
+}
+
+// Afficher l'interface de réinitialisation
+function afficherResetMotDePasse() {
+  document.getElementById("loginBox").classList.remove("active");
+  document.getElementById("passwordReset").classList.add("active");
+  // Réinitialiser les étapes
+  document.querySelectorAll('.reset-step').forEach(step => step.classList.remove('active'));
+  document.getElementById("step1").classList.add("active");
+  document.getElementById("messageEtape1").textContent = "";
+  document.getElementById("recoveryContact").value = "";
+}
+
+// Afficher la page À propos
+function afficherAboutPage() {
+  document.getElementById("loginBox").classList.remove("active");
+  document.getElementById("aboutPage").classList.add("active");
+}
+
+// Afficher les informations de contact
+function afficherContact() {
+  alert("📞 Contactez-nous :\nTéléphones : 53657634, 53401188\nEmails : afrahmkadem@gmail.com, soumayabenyoussef417@gmail.com");
+}
+
+// Retour à la connexion depuis la page À propos
+function retourConnexionFromAbout() {
+  document.getElementById("aboutPage").classList.remove("active");
+  document.getElementById("loginBox").classList.add("active");
+}
+
+// Retour à la connexion
+function retourConnexion() {
+  document.getElementById("passwordReset").classList.remove("active");
+  document.getElementById("loginBox").classList.add("active");
+  clearInterval(countdownInterval);
+  document.getElementById("messageEtape1").textContent = "";
+}
+
+// Envoyer le code de vérification
+function envoyerCodeVerification() {
+  const contact = document.getElementById("recoveryContact").value.trim();
+  const messageEtape1 = document.getElementById("messageEtape1");
+  
+  if (!contact) {
+    messageEtape1.textContent = "❌ Veuillez saisir un email ou numéro de téléphone !";
+    return;
+  }
+  
+  // Vérifier si le contact existe (email ou téléphone)
+  const user = utilisateurs.find(u => u.email === contact || u.phone === contact);
+  
+  if (!user) {
+    messageEtape1.textContent = "❌ Aucun compte trouvé avec ces informations !";
+    return;
+  }
+  
+  // Générer un code de vérification (6 chiffres)
+  codeVerification = Math.floor(100000 + Math.random() * 900000).toString();
+  contactRecuperation = contact;
+  
+  // Définir l'expiration du code (5 minutes)
+  codeExpiration = new Date();
+  codeExpiration.setMinutes(codeExpiration.getMinutes() + 5);
+  
+  // Afficher l'étape 2
+  document.getElementById("step1").classList.remove("active");
+  document.getElementById("step2").classList.add("active");
+  
+  // Masquer partiellement l'email/téléphone pour des raisons de confidentialité
+  let contactMasque = "";
+  if (contact.includes("@")) {
+    // C'est un email
+    const parts = contact.split("@");
+    const username = parts[0];
+    const domain = parts[1];
+    contactMasque = username.substring(0, 2) + "***@" + domain;
+  } else {
+    // C'est un numéro de téléphone
+    contactMasque = contact.substring(0, contact.length - 4) + "****";
+  }
+  
+  document.getElementById("contactCible").textContent = contactMasque;
+  document.getElementById("codeVerification").value = "";
+  document.getElementById("messageEtape2").textContent = "";
+  
+  // Démarrer le compte à rebours
+  demarrerCompteRebours();
+  
+  // Simuler l'envoi du code (dans un cas réel, on enverrait par email/SMS)
+  console.log("Code de vérification envoyé à " + contact + ": " + codeVerification);
+  alert("SIMULATION: Un code de vérification a été envoyé à " + contactMasque + "\nCode: " + codeVerification);
+}
+
+// Démarrer le compte à rebours pour l'expiration du code
+function demarrerCompteRebours() {
+  clearInterval(countdownInterval);
+  
+  countdownInterval = setInterval(function() {
+    const maintenant = new Date();
+    const difference = codeExpiration - maintenant;
+    
+    if (difference <= 0) {
+      clearInterval(countdownInterval);
+      document.getElementById("timer").textContent = "00:00";
+      document.getElementById("messageEtape2").textContent = "❌ Le code a expiré. Veuillez en demander un nouveau.";
+      return;
+    }
+    
+    const minutes = Math.floor(difference / 60000);
+    const seconds = Math.floor((difference % 60000) / 1000);
+    
+    document.getElementById("timer").textContent = 
+      (minutes < 10 ? "0" : "") + minutes + ":" + 
+      (seconds < 10 ? "0" : "") + seconds;
+  }, 1000);
+}
+
+// Vérifier le code saisi
+function verifierCode() {
+  const codeSaisi = document.getElementById("codeVerification").value;
+  const messageEtape2 = document.getElementById("messageEtape2");
+  
+  if (!codeSaisi || codeSaisi.length !== 6) {
+    messageEtape2.textContent = "❌ Veuillez saisir un code de 6 chiffres !";
+    return;
+  }
+  
+  // Vérifier si le code a expiré
+  if (new Date() > codeExpiration) {
+    messageEtape2.textContent = "❌ Le code a expiré. Veuillez en demander un nouveau.";
+    return;
+  }
+  
+  // Vérifier si le code est correct
+  if (codeSaisi === codeVerification) {
+    // Code correct, passer à l'étape 3
+    document.getElementById("step2").classList.remove("active");
+    document.getElementById("step3").classList.add("active");
+    document.getElementById("nouveauMotDePasse").value = "";
+    document.getElementById("confirmerMotDePasse").value = "";
+    document.getElementById("messageEtape3").textContent = "";
+    clearInterval(countdownInterval);
+  } else {
+    messageEtape2.textContent = "❌ Code incorrect. Veuillez réessayer.";
+  }
+}
+
+// Renvoyer un nouveau code
+function reenvoyerCode() {
+  // Générer un nouveau code
+  codeVerification = Math.floor(100000 + Math.random() * 900000).toString();
+  
+  // Redéfinir l'expiration (5 minutes)
+  codeExpiration = new Date();
+  codeExpiration.setMinutes(codeExpiration.getMinutes() + 5);
+  
+  // Redémarrer le compte à rebours
+  demarrerCompteRebours();
+  
+  // Simuler l'envoi du nouveau code
+  console.log("Nouveau code de vérification envoyé: " + codeVerification);
+  document.getElementById("messageEtape2").textContent = "✅ Nouveau code envoyé !";
+  document.getElementById("codeVerification").value = "";
+  
+  // Masquer le message après 3 secondes
+  setTimeout(() => {
+    document.getElementById("messageEtape2").textContent = "";
+  }, 3000);
+}
+
+// Retour à l'étape 2 depuis l'étape 3
+function retourEtape2() {
+  document.getElementById("step3").classList.remove("active");
+  document.getElementById("step2").classList.add("active");
+  demarrerCompteRebours();
+}
+
+// Réinitialiser le mot de passe (étape finale)
+function reinitialiserMotDePasse() {
+  const nouveauMotDePasse = document.getElementById("nouveauMotDePasse").value;
+  const confirmerMotDePasse = document.getElementById("confirmerMotDePasse").value;
+  const messageEtape3 = document.getElementById("messageEtape3");
+  
+  if (!nouveauMotDePasse || !confirmerMotDePasse) {
+    messageEtape3.textContent = "❌ Veuillez remplir tous les champs !";
+    return;
+  }
+  
+  if (nouveauMotDePasse !== confirmerMotDePasse) {
+    messageEtape3.textContent = "❌ Les mots de passe ne correspondent pas !";
+    return;
+  }
+  
+  if (nouveauMotDePasse.length < 4) {
+    messageEtape3.textContent = "❌ Le mot de passe doit contenir au moins 4 caractères !";
+    return;
+  }
+  
+  // Trouver l'utilisateur par son email/téléphone
+  const userIndex = utilisateurs.findIndex(u => u.email === contactRecuperation || u.phone === contactRecuperation);
+  
+  if (userIndex !== -1) {
+    // Mettre à jour le mot de passe
+    utilisateurs[userIndex].motdepasse = nouveauMotDePasse;
+    
+    messageEtape3.textContent = "✅ Mot de passe modifié avec succès !";
+    messageEtape3.classList.remove("error-message");
+    messageEtape3.classList.add("success-message");
+    
+    // Retour à la page de connexion après 2 secondes
+    setTimeout(() => {
+      document.getElementById("passwordReset").classList.remove("active");
+      document.getElementById("loginBox").classList.add("active");
+      messageEtape3.textContent = "";
+      messageEtape3.classList.remove("success-message");
+      messageEtape3.classList.add("error-message");
+    }, 2000);
+  } else {
+    messageEtape3.textContent = "❌ Erreur lors de la réinitialisation. Veuillez réessayer.";
+  }
+}
+
+// Afficher l'interface Device Profiles
+function afficherDeviceProfiles() {
+  document.getElementById("appInterface").classList.remove("active");
+  document.getElementById("deviceProfiles").classList.add("active");
+  chargerEtatCapteurs();
+}
+
+// Retour au Dashboard
+function retourDashboard() {
+  document.getElementById("deviceProfiles").classList.remove("active");
+  document.getElementById("appInterface").classList.add("active");
+}
+
+// Charger l'état des capteurs
+function chargerEtatCapteurs() {
+  const deviceList = document.getElementById("deviceList");
+  deviceList.innerHTML = ""; // Vider la liste
+  
+  // Définir les capteurs
+  const capteurs = [
+    { id: "humidite", nom: "Capteur d'humidité", valeur: lastSensorData.humidity },
+    { id: "humiditeSol", nom: "Capteur d'humidité du sol", valeur: lastSensorData.soilHumidity },
+    { id: "luminosite", nom: "Capteur de luminosité", valeur: lastSensorData.light },
+    { id: "air", nom: "Capteur de qualité d'air", valeur: lastSensorData.air },
+    { id: "temperature", nom: "Capteur de température", valeur: lastSensorData.temperature }
+  ];
+  
+  // Afficher chaque capteur avec son état
+  capteurs.forEach(capteur => {
+    const deviceItem = document.createElement("div");
+    deviceItem.className = "device-item";
+    
+    let statusText, statusClass;
+    const valeur = capteur.valeur;
+    
+    // Vérifier si la valeur est indéfinie, nulle ou contient un mot indiquant un échec
+    if (valeur === undefined || valeur === null) {
+      statusText = "En attente";
+      statusClass = "status-waiting";
+    } else if (typeof valeur === 'string' && 
+              (valeur.toLowerCase().includes('échec') || 
+               valeur.toLowerCase().includes('echec') || 
+               valeur.toLowerCase().includes('fail') || 
+               valeur.toLowerCase().includes('error') || 
+               valeur.toLowerCase().includes('panne'))) {
+      statusText = "En panne";
+      statusClass = "status-failure";
+    } else if (!isNaN(valeur) && valeur >= 0 && valeur <= 100) {
+      statusText = "Fonctionnel";
+      statusClass = "status-functional";
+    } else {
+      // Pour toute autre valeur numérique (hors plage 0-100)
+      statusText = "Fonctionnel";
+      statusClass = "status-functional";
+    }
+    
+    deviceItem.innerHTML = 
+      `<div>
+        <strong>${capteur.nom}</strong>
+        ${valeur !== undefined && valeur !== null ? `<br><small>Valeur: ${valeur}</small>` : ''}
+      </div>
+      <div class="device-status ${statusClass}">${statusText}</div>`;
+    
+    deviceList.appendChild(deviceItem);
+  });
+}
+
+// Déconnexion
+function seDeconnecter() {
+  document.getElementById("appInterface").classList.remove("active");
+  document.getElementById("loginBox").classList.add("active");
+  document.getElementById("login").value = "";
+  document.getElementById("motdepasse").value = "";
+  document.getElementById("erreur").textContent = "";
+  document.body.classList.remove("dark-mode");
+}
+
+// Dashboard : affichage des données
+function afficherDonnees(data) {
+  // Stocker les données pour les utiliser dans Device Profiles
+  lastSensorData = data;
+  
+  document.getElementById("humidite").querySelector("span").textContent = "Humidité : " + data.humidity;
+  document.getElementById("humiditeSol").querySelector("span").textContent = "Humidité du sol : " + data.soilHumidity;
+  document.getElementById("luminosite").querySelector("span").textContent = "Luminosité : " + data.light;
+  document.getElementById("air").querySelector("span").textContent = "Qualité de l'air : " + data.air;
+  document.getElementById("temperature").querySelector("span").textContent = "Température : " + data.temperature;
+  document.getElementById("etatSysteme").querySelector("span").textContent = "État du système : Données MQTT reçues ✅";
+  document.getElementById("derniereMaj").textContent = "Dernière mise à jour : " + new Date().toLocaleString();
+}
+
+function chargerDonnees() {
+  fetch("data.json")
+    .then(res => res.json())
+    .then(data => {
+      afficherDonnees(data);
+      localStorage.setItem("lastData", JSON.stringify(data));
+      localStorage.setItem("lastUpdate", new Date().toLocaleString());
+    })
+    .catch(() => {
+      chargerDonneesDepuisLocalStorage();
+    });
+}
+
+function chargerDonneesDepuisLocalStorage() {
+  const lastDataStr = localStorage.getItem("lastData");
+  const lastUpdateStr = localStorage.getItem("lastUpdate");
+  if (lastDataStr && lastUpdateStr) {
+    const data = JSON.parse(lastDataStr);
+    afficherDonnees(data);
+    document.getElementById("etatSysteme").querySelector("span").textContent = "État du système : Données chargées depuis le cache";
+    document.getElementById("derniereMaj").textContent = "Dernière mise à jour (cache) : " + lastUpdateStr;
+  }
+}
+
+// Arrosage & mode sombre
+function activerArrosage() {
+  if (arrosageEnCours) return; // Empêcher de cliquer plusieurs fois
+  
+  const boutonArrosage = document.getElementById("boutonArrosage");
+  arrosageEnCours = true;
+  boutonArrosage.disabled = true;
+  boutonArrosage.classList.add("arrosage-actif");
+  boutonArrosage.textContent = "💦 Arrosage...";
+  
+  document.getElementById("etatSysteme").querySelector("span").textContent = "État du système : Arrosage en cours...";
+  
+  // Simuler l'arrosage pendant 5 secondes
+  setTimeout(() => {
+    boutonArrosage.disabled = false;
+    boutonArrosage.classList.remove("arrosage-actif");
+    boutonArrosage.textContent = "💦 Arroser";
+    arrosageEnCours = false;
+    
+    document.getElementById("etatSysteme").querySelector("span").textContent = "État du système : Arrosage terminé ✅";
+    
+    // Mettre à jour l'humidité du sol après arrosage
+    if (lastSensorData.soilHumidity !== undefined) {
+      const nouvelleHumidite = Math.min(100, parseInt(lastSensorData.soilHumidity) + 20);
+      lastSensorData.soilHumidity = nouvelleHumidite;
+      document.getElementById("humiditeSol").querySelector("span").textContent = "Humidité du sol : " + nouvelleHumidite;
+    }
+  }, 5000);
+}
+
+function toggleMode() {
+  document.body.classList.toggle("dark-mode");
+}
+</script>
+</body>
+</html>
